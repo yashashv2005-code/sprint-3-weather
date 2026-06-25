@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather-Cast is a responsive weather dashboard with live city search, geolocation, caching, and dynamic themes.">
+  <title>Weather-Cast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clouds">
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="app-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Live weather dashboard</p>
+        <h1 id="app-title">Weather</h1>
+        <p class="intro">Search any city or allow location access for a fast local forecast </p>
+      </div>
+
+      <form class="search-panel" id="weather-form" autocomplete="off">
+        <label class="sr-only" for="city-input">Search city</label>
+        <input id="city-input" type="search" name="city" placeholder="Search city..." spellcheck="false">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="status-region" aria-live="polite" aria-atomic="true">
+      <div class="loader is-hidden" id="loader">
+        <span></span>
+        <p>Fetching weather...</p>
+      </div>
+      <p class="message is-hidden" id="message"></p>
+    </section>
+
+    <section class="weather-card is-hidden" id="weather-card" aria-label="Current weather">
+      <div class="weather-main">
+        <div>
+          <p class="label" id="day-night-label">Live conditions</p>
+          <h2 id="city-name">London</h2>
+          <p class="condition" id="weather-condition">Clouds</p>
+        </div>
+        <div class="weather-symbol" id="weather-icon" aria-hidden="true">&#9729;</div>
+      </div>
+
+      <div class="temperature-row">
+        <p class="temperature"><span id="temperature">--</span><sup>&deg;C</sup></p>
+        <p class="updated" id="updated-time">Updated just now</p>
+      </div>
+
+      <div class="metrics">
+        <article>
+          <p class="metric-label">Humidity</p>
+          <p class="metric-value"><span id="humidity">--</span>%</p>
+        </article>
+        <article>
+          <p class="metric-label">Feels like</p>
+          <p class="metric-value"><span id="feels-like">--</span>&deg;C</p>
+        </article>
+        <article>
+          <p class="metric-label">Wind</p>
+          <p class="metric-value"><span id="wind-speed">--</span> m/s</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Weather details">
+      <article class="insight-card">
+        <p class="metric-label">Rain expectation</p>
+        <p class="metric-value"><span id="rain-chance">--</span>%</p>
+        <p class="hint" id="rain-summary">Checking the next few hours.</p>
+      </article>
+
+      <article class="insight-card">
+        <p class="metric-label">UV index</p>
+        <p class="metric-value"><span id="uv-index">--</span></p>
+        <p class="hint" id="uv-summary">Daily UV outlook.</p>
+      </article>
+
+      <article class="insight-card">
+        <p class="metric-label">Air pollution</p>
+        <p class="metric-value"><span id="air-quality">--</span></p>
+        <p class="hint" id="air-summary">US AQI based on local air data.</p>
+      </article>
+
+      <article class="insight-card">
+        <p class="metric-label">Allergy outlook</p>
+        <p class="metric-value"><span id="allergy-level">--</span></p>
+        <p class="hint" id="allergy-summary">Pollen availability varies by region.</p>
+      </article>
+    </section>
+
+    <section class="forecast-section" aria-labelledby="hourly-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Next 12 hours</p>
+          <h2 id="hourly-title">Hourly Forecast</h2>
+        </div>
+        <p class="updated" id="forecast-note">Local city time</p>
+      </div>
+      <div class="hourly-strip" id="hourly-forecast"></div>
+    </section>
+
+    <section class="detail-grid" aria-label="Environmental details">
+      <article class="wide-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Air quality</p>
+            <h2>Pollution Details</h2>
+          </div>
+          <p class="updated" id="pollution-updated">Live index</p>
+        </div>
+        <div class="pollution-grid">
+          <div>
+            <p class="metric-label">PM2.5</p>
+            <p class="metric-value"><span id="pm25">--</span></p>
+          </div>
+          <div>
+            <p class="metric-label">PM10</p>
+            <p class="metric-value"><span id="pm10">--</span></p>
+          </div>
+          <div>
+            <p class="metric-label">Ozone</p>
+            <p class="metric-value"><span id="ozone">--</span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wide-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pollen</p>
+            <h2>Allergy Signals</h2>
+          </div>
+          <p class="updated" id="allergy-updated">Regional model</p>
+        </div>
+        <div class="pollution-grid">
+          <div>
+            <p class="metric-label">Grass</p>
+            <p class="metric-value"><span id="grass-pollen">--</span></p>
+          </div>
+          <div>
+            <p class="metric-label">Birch</p>
+            <p class="metric-value"><span id="birch-pollen">--</span></p>
+          </div>
+          <div>
+            <p class="metric-label">Ragweed</p>
+            <p class="metric-value"><span id="ragweed-pollen">--</span></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="city-section" aria-labelledby="major-cities-title">
+      <div class="section-heading">
+        <p class="eyebrow">Around the world</p>
+        <h2 id="major-cities-title">Major Cities</h2>
+      </div>
+      <div class="city-grid" id="major-cities"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
